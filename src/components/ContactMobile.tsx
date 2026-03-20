@@ -34,7 +34,7 @@ export default function ContactMobile() {
 
   return (
     <section className="relative w-full h-[100dvh] bg-[#030303] flex items-center justify-center overflow-hidden">
-      {/* 1. BACKGROUND LOGO */}
+      {/* BACKGROUND WATERMARK */}
       <div className="absolute inset-0 z-0 flex items-center justify-center p-6">
         <Image
           src="/DerCode-logo.png"
@@ -46,20 +46,17 @@ export default function ContactMobile() {
         />
       </div>
 
-      {/* 2. THE CARD (Border Removed) */}
+      {/* GLASS CARD */}
       <div
         className="relative z-10 w-[90vw] h-[80%] rounded-[32px] overflow-hidden"
         style={{
           background: "rgba(255, 255, 255, 0.02)",
           backdropFilter: "blur(12px) saturate(120%)",
           WebkitBackdropFilter: "blur(12px) saturate(120%)",
-          // Removed: border: "1px solid rgba(255, 255, 255, 0.1)",
-          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.8)", // Increased shadow to define edges without a border
+          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.8)",
         }}
       >
-        {/* 3. INNER CONTENT */}
         <div className="w-full h-full flex flex-col px-7 py-10 overflow-y-auto scrollbar-hide">
-          {/* HEADER */}
           <div className="text-center mb-8">
             <h2 className="text-[28px] font-black text-white uppercase tracking-tighter leading-tight">
               Pataida Deron Chida
@@ -69,7 +66,6 @@ export default function ContactMobile() {
             </p>
           </div>
 
-          {/* BODY CONTENT */}
           <div className="flex flex-col gap-8">
             {/* STACK */}
             <div>
@@ -101,7 +97,7 @@ export default function ContactMobile() {
               </div>
             </div>
 
-            {/* CONTACT SECTION */}
+            {/* CONTACTS (SVG LINKS + TEXT ONLY) */}
             <div className="flex flex-col gap-4 mt-2 pt-4 border-t border-white/5">
               <p className="text-white/30 font-mono text-[9px] uppercase tracking-widest mb-1">
                 Direct Contact
@@ -112,19 +108,19 @@ export default function ContactMobile() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="no-underline active:scale-90 transition-transform flex-shrink-0"
+                  className="no-underline active:scale-90 transition-transform"
                 >
                   <Image
                     src="/WhatsApp-logo.svg"
                     alt="WhatsApp"
                     width={20}
                     height={20}
-                    className="w-5 h-5 block"
+                    className="w-5 h-5"
                   />
                 </a>
                 <p
                   suppressHydrationWarning
-                  className="text-[13px] font-medium text-white/90 tracking-tight"
+                  className="text-[13px] font-medium text-white/90"
                 >
                   <span className="text-blue-500 font-bold mr-2">WhatsApp</span>{" "}
                   +263 77 876 1205
@@ -134,17 +130,17 @@ export default function ContactMobile() {
               <div className="flex items-center gap-4">
                 <a
                   href="mailto:pataidachida@gmail.com"
-                  className="no-underline active:scale-90 transition-transform flex-shrink-0"
+                  className="no-underline active:scale-90 transition-transform"
                 >
                   <Image
                     src="/gmail-logo.svg"
                     alt="Email"
                     width={20}
                     height={20}
-                    className="w-5 h-5 block"
+                    className="w-5 h-5"
                   />
                 </a>
-                <p className="text-[13px] font-medium text-white/90 tracking-tight whitespace-nowrap">
+                <p className="text-[13px] font-medium text-white/90 whitespace-nowrap">
                   <span className="text-blue-500 font-bold mr-2">Email</span>{" "}
                   pataidachida@gmail.com
                 </p>

@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+"use client";
+
+import { useState, useEffect } from "react";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -6,31 +8,34 @@ import NavbarMobile from "@/components/NavbarMobile";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata: Metadata = {
-  title: "Pataida Deron Chida | DerCode Webworks",
-  description:
-    "Designing visually stimulating websites and business systems that meet and go beyond end-user expectations.",
-};
-
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const checkSize = () => {
+      // 768px is the standard 'md' breakpoint
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    checkSize();
+    window.addEventListener("resize", checkSize);
+    return () => window.removeEventListener("resize", checkSize);
+  }, []);
+
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.className} antialiased bg-black text-white`}>
-        {/* Desktop Navbar: Visible on medium screens and up */}
-        <div className="hidden md:block">
-          <Navbar />
-        </div>
+        <header>
+          {/* If isMobile is null (still loading), we show nothing to prevent a flash */}
+          {isMobile === true && <NavbarMobile />}
+          {isMobile === false && <Navbar />}
+        </header>
 
-        {/* Mobile Navbar: Visible on small screens only */}
-        <div className="block md:hidden">
-          <NavbarMobile />
-        </div>
-
-        <main>{children}</main>
+        {children}
       </body>
     </html>
   );
